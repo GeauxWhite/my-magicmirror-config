@@ -1,0 +1,560 @@
+
+/*XXX_____ GAP AROUND OUTER EDGE_____XXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX*/
+
+
+
+:root {
+  --gap-body-top: 0px;
+  --gap-body-right: 0px;
+  --gap-body-bottom: 0px;
+  --gap-body-left: 0px;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+/*XXXXXXXXXXXXXXXXXXXX______ regions______regions_______XXXXXXXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXXXX______ regions______regions_______XXXXXXXXXXXXXXXXXXXXXXX*/
+
+.region.fullscreen.below {
+	background-image: url("lap2.jpg");
+    background-size: cover;  
+    background-repeat: no-repeat; 
+    background-position: center center;
+}
+
+/* Target the top bar region specifically */
+.region.top.bar {
+  display: flex;
+  flex-direction: column; /* Keeps modules stacked if there are multiple */
+  justify-content: flex-end; /* Pushes content to the bottom of the region */
+  height: 105px; /* You may need to define a height for 'bottom' to have meaning */
+  border-bottom: 4px solid #7D7878;
+}
+
+
+/*XXXXXXXXXXXXXXXXXXXX______ 333CALENDAR333______ 333CALENDAR333_______XXXXXXXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXXXX______ 333CALENDAR333______ 333CALENDAR33_______XXXXXXXXXXXXXXXXXXXXXXX*/
+
+
+.CX3 {
+  /* you CAN modify these values; but SHOULD NOT to remove */
+  --cellbgcolor: rgb(0 0 0 / 10%);
+}
+
+.CX3 .cell.today {
+  border: 2px  solid #000;
+}
+
+.CX3 .today {
+  font-weight: bold;
+  background-color: rgb(216 154 18 / 25%);
+  color: black;
+  border-radius: 0px;
+  margin: 0px;
+  line-height: 100%;
+}
+
+.module_3_MMM-CalendarExt3 .module-content{
+	width: 1240px;
+	max-width: 100%
+}
+
+.CX3 {
+  /* 1. Set the individual row components */
+  --cellheaderheight: 22px;  /* Space for the date number */
+  --eventheight: 22px !important;       /* Height of each event bar */
+  --cellfooterheight: 2px;   /* Tiny gap at the bottom */
+  }
+  
+.CX3 .event {
+	font-family: Roman;
+	font-size: 20px;
+	text-align: left;
+	}
+		
+.CX3 .weekend_2 {
+  color: black;
+}
+
+.CX3 .weekend_1 {
+  color: black;
+}
+
+.CX3 .today .cellDate {
+	background-color: yellow;
+}
+
+.CX3 .cellHeader .cellDate {
+	color: black;
+}
+
+.CX3 {
+  --defaultcolor: black;
+}
+
+
+.MMM-CalendarExt3 {
+	overflow: hidden;
+}
+
+.MMM-CalendarExt3 {
+  background-color: #FAF9F6;
+  border-radius: 15px; /* Optional: rounds corners */
+  padding: 20px; /* Adds space between text and edges */
+ }
+
+
+.CX3 .event .headline {
+	color: var(--oppositeColor);
+}
+
+/* Optional: Ensure the text remains visible after the background is removed */
+.CX3 .event.passed .headline .title {
+  color: var(--calendarColor)!important; /* Set to a dim grey or any color you prefer */
+}
+
+/*.MMM-CalendarExt3 .module-header {
+  display: none !important;*/
+}
+
+.MMM-CalendarExt3 .module-header {
+  margin: 0px 0px;
+  }
+
+.MMM-CalendarExt3 .module-header {
+	font-family: Roman;
+	font-weight: bold;
+	font-size: 70px;
+	color: black;
+	text-align: left;	
+	padding-bottom: 0px;
+	padding-top: 0px;
+	height: 20px; /* Set a specific height */
+	line-height: 50px; /* Aligns text vertically if using a fixed height */
+	margin-bottom: 10px; /* Adjusts space between header and content */
+	/*text-transform: uppercase;*/
+	transform: scaleX(1.5); /* 1.0 is normal, 1.5 is 50% wider */
+	transform-origin: left; /* Keeps the text aligned to the left while stretching */
+}
+
+.MMM-CalendarExt3 .module-header {
+  text-shadow: -3px 3px #A39898;
+}
+
+/* Container for the specific region to allow overlapping */
+.region.upper.third {
+  display: block !important;
+}
+
+/* Ensure the calendar header has enough space */
+.MMM-CalendarExt3 .module-header {
+  height: 60px;   /* Set this to match your needed header height */
+  display: block;
+}
+
+.CX3 .module-header {
+  letter-spacing: 3px; /* Increase this number to stretch it further */
+  text-transform: uppercase; /* Stretching looks best with all caps */
+  display: inline-block; /* Required for transform to work */
+}
+
+.CX3 .event.multiday .headline .startTime {
+	color: black;
+}
+
+/* Apply the event color to the background */
+.CX3 .event {
+  background-color: var(--calendarColor); 
+  color: #FFFFFF;           /* Make text white for readability */
+  border-radius: 4px;       /* Optional: rounds the corners */
+  padding-left: 5px;        /* Optional: adds a little space */
+}
+
+.CX3 .event .title {
+  /* This ensures text is readable regardless of the background color */
+  filter: contrast(200%) brightness(200%);
+  color: white; 
+  /* Or use mix-blend-mode for a true "opposite" look */
+  mix-blend-mode: difference;
+}
+
+.MMM-CalendarExt3 {   /*SQUARE CALENDAR*/
+	left:490px !important;
+	top:-240px !important;
+	width:1400px !important;
+	height:915px !important;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+/*XXXXXXXXXXXXXXXXXXXX______ CLOCK______ CLOCK_______XXXXXXXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXXXX______ CLOCK______ CLOCK_______XXXXXXXXXXXXXXXXXXXXXXX*/
+
+
+/* This targets every possible text element in the default clock module */
+#module_2_clock * {
+	color: black;
+}
+.module.clock,
+.module.clock .time,
+.module.clock .date,
+.module.clock .large,
+.module.clock .dimmed,
+.module.clock .bright,
+.module.clock .normal, 
+.module.clock .clock-hour-digital,
+.module.clock .clock-minute-digital {
+    color: black !important; /* Change to your color */
+    opacity: 1 !important;    /* Critical for 'dimmed' elements to show color */
+}
+
+.clock {
+white-space: nowrap;
+}
+
+
+/* Change the Time font */
+.clock .time {
+  font-family: Roman;
+  font-weight: bold;
+  font-size: 120px; /* Adjust size as needed */
+  color: red;
+}
+
+.clock .time {
+  letter-spacing: 3px; /* Increase this number to stretch it further */
+  text-transform: uppercase; /* Stretching looks best with all caps */
+  display: inline-block; /* Required for transform to work */
+  transform: scaleX(1.2); /* 1.0 is normal, 1.5 is 50% wider */
+  transform-origin: center; /* Keeps the text aligned to the left while stretching */
+}
+
+.clock .date {
+  /*letter-spacing: 3px; /* Increase this number to stretch it further */
+  /*text-transform: uppercase; /* Stretching looks best with all caps */
+  display: inline-block; /* Required for transform to work */
+  transform: scaleX(.850); /* 1.0 is normal, 1.5 is 50% wider */
+  transform-origin: right; /* Keeps the text aligned to the right while stretching */
+}
+
+
+
+/* Change the Date font */
+.clock .date {
+  font-family: Roman;
+  font-weight: bold;
+  font-size: 42px;
+    color: #ffffff;
+}
+
+.module.clock {
+	z-index: 10;
+}
+.module.clock .date {
+  text-shadow: -3px 3px #A39898;
+}
+
+.module.clock .time {
+  text-shadow: -4px 4px #A39898;
+}
+
+/* Hide the time in the date-only module */
+.clock.clock-date-only .time {
+    display: none;
+}
+
+/* Hide the date in the time-only module */
+.clock.clock-time-only .date {
+    display: none;
+}
+/*.clock.clock-time-only  {
+  background-color: yellow;
+  }*/
+  
+.clock.clock-time-only .module-content{
+	width: 600px;
+	height: 200px;
+}
+.clock.clock-date-only {
+    margin: 0px 0px;
+  }
+/* Center the text and inner containers for all clock elements */
+.clock.clock-time-only {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/*.clock.clock-date-only {
+  background-color: cyan;*/
+  }
+    
+.clock.clock-date-only .module-content{
+	width: 100%;
+	}
+	
+.clock.clock-time-only {
+	left:125px !important;
+	top:-3px !important;
+	width:400px !important;
+	height:114px !important;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+.clock.clock-date-only {
+	left:1200px !important;
+	top:151px !important;
+	width:600px !important;
+	height:60px !important;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+/*XXXXXXXXXXXXXXXXXXXX______ WEATHER______WEATHER_______XXXXXXXXXXXXXXXXXXXXXXX*/	
+/*XXXXXXXXXXXXXXXXXXXX______ WEATHER______WEATHER_______XXXXXXXXXXXXXXXXXXXXXXX*/
+	
+.module.MMM-OpenWeatherForecast {
+  background-image: url("sky.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  padding: 12px; /* Adds space so text isn't against the edge */
+  border-radius: 15px;
+}
+
+.MMM-OpenWeatherForecast .module-content {
+	width: 100%;
+}
+
+/* Center the text and inner containers for all clock elements */
+.MMM-OpenWeatherForecast {
+       display: flex;
+       align-items: center;
+}
+
+.current-conditions-wrapper {
+	margin: 0px;
+}
+
+ .MMM-OpenWeatherForecast .summary {
+    margin: 0px 0px;
+  }
+
+ .forecast-container.hourly {
+    margin: 0px 6px;
+  }
+
+ .forecast-container.daily {
+    margin: 0px 6px;
+  }
+  
+  .MMM-OpenWeatherForecast .wrapper.tiled .forecast-container .forecast-item .forecast-icon {
+    width: 40px;
+    height: 40px;
+    margin: 1px auto;
+  }
+  
+  .current-conditions-wrapper .icon {
+    width: 125px !important;
+    height: 125px !important;
+  }
+
+.current-conditions-wrapper .current.temperature  {
+	font-size: 140px;
+}
+  
+  
+  .wrapper.tiled .forecast-container {
+    margin-bottom: 1px !important;
+    }
+
+ .forecast-container.hourly .time {
+    color: #DCF5FA;
+  }
+  .forecast-container .day-name {
+    color: #DCF5FA;
+  }
+
+.forecast-container .forecast-item {
+	color: #DCF5FA;
+}
+
+.forecast-container .forecast-icon {
+	color: red;
+}
+
+.MMM-OpenWeatherForecast{
+	left:-953px;
+	top:10px;
+	width:445px;
+	height:500px !important;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+/*XXXXXXXXXXXXXXXXXXXX______ AGENDA______ AGENDA_______XXXXXXXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXXXX______ AGENDA______ AGENDA_______XXXXXXXXXXXXXXXXXXXXXXX*/
+
+.CX3A {
+	color: black;
+}
+
+.CX3A .event .location {
+  color: black;
+}
+.CX3A .miniMonth {
+  display: none !important;
+}
+.CX3A .cell.today .cellHeaderMain * {
+  color: red;
+}
+
+.CX3A .relativeDay {
+   color: black;
+}
+
+.CX3A .cellWeather {
+	display: none;
+}
+
+.MMM-CalendarExt3Agenda .module-header {
+  font-size: 35px !important; /* Adjust size here */
+  color: black;             /* Optional: change color */
+  text-align: left;           /* Optional: alignment */
+  border-bottom: 1px solid #333230; /* Optional: adds a line under the title */
+}
+
+.CX3A {
+  background-color: #B5B1B1;
+  border-radius: 15px; /* Optional: rounds corners */
+  padding: 10px; /* Adds space between text and edges */
+}
+
+.CX3A .event .headline .symbol {
+  color: var(--calendarColor);
+  font-size: 50%;
+  vertical-align: text-bottom;
+}
+
+.CX3A.bodice {
+	display: flex;
+	flex-direction: row;
+}
+
+.CX3A {
+  font-size: 16px;
+  min-width: 225px;
+  max-width: 225px;
+  max-height: 360px;
+  min-height: 360px;
+  text-align: left;
+  color: black;
+}
+ 
+ .MMM-CalendarExt3Agenda {   
+	left:-1913px !important;
+	top:-420px !important;
+	height:-250px!important;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+/*XXXXXXXXXXXXXXXXXXXX______ CHORES_________CHORES_______XXXXXXXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXXXX______ CHORES_________CHORES_______XXXXXXXXXXXXXXXXXXXXXXX*/
+
+
+.MMM-Chores {
+  background-color: #C5E8D2;
+  border-radius: 15px; /* Optional: rounds corners */
+  padding: 10px; /* Adds space between text and edges */
+}
+
+/*.MMM-Chores {
+    column-count: 2;
+    column-gap: 6px;*/
+}
+
+.MMM-Chores {
+	.showDays: 6;
+}
+.MMM-Chores .small {
+    color: black;
+}
+
+/* Individual task item */
+.MMM-Chores li {
+  display: flex;
+  margin-bottom: 5.2px;
+  font-size: 15px;
+  transition: transform 0.1s ease, opacity 0.3s ease;
+}
+
+/* Checkbox spacing */
+.MMM-Chores li input[type="checkbox"] {
+  margin-right: 5px;
+  transform: scale(1.0);
+}
+
+.MMM-Chores {
+	left:260px;
+	top:-420px;
+	width:200px;
+	height:360px;
+	position:absolute !important; /*included to overide the transition static positioning that is added inline */
+}
+
+/*XXXXXXXXXXXXXXXXXXXX_______________ ON THIS DAY_______________XXXXXXXXXXXXXXXXXX*/
+/*XXXXXXXXXXXXXXXXXX_______________  ON THIS DAY______________XXXXXXXXXXXXXXXXxXX*/	
+
+/*.on-this-day {
+	background-color: blue;*/
+	}
+	
+.on-this-day .title.dimmed.medium.normal {
+	font-size: 25px;
+	color: green;
+	text-shadow: -2px 2px #282B2B;
+}	
+
+
+.on-this-day .title.bright.medium.light {
+	font-size: 25px;
+	color: #FFFFF;
+	text-shadow: -2px 2px #282B2B;
+}
+	
+.module.on-this-day {
+  /* Use min-height so it doesn't force a huge gap if the text is short */
+  min-height: 50px; 
+  
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+
+  /* This tells the text to shrink based on the width of the parent container */
+  container-type: inline-size;
+}
+
+.on-this-day {
+	left:-650px;
+	top:-98px;
+	width:640px;
+	height:100px;
+	position:absolute !important; included to overide the transition static positioning that is added inline */
+}
+
+
+
+
+
+
+
+
+
+
+
+
